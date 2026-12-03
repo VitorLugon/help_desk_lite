@@ -8,6 +8,7 @@
     "start": "next start",
     "postinstall": "prisma generate",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit --incremental false",
     "test": "vitest run --passWithNoTests",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",

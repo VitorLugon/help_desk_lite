@@ -36,7 +36,8 @@ Para aplicar o schema e popular dados de demonstração:
 
 ```bash
 npx prisma migrate dev
-npx prisma db seed
+# Para a seed, use um banco descartável helpdesklite_demo e configure DEMO_DATABASE_URL.
+npm run db:seed
 ```
 
 ## Testes

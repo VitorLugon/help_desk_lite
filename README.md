@@ -24,10 +24,10 @@ npx prisma migrate dev
 npm run dev
 ```
 
-Open `http://localhost:3000`. To exercise all three roles, run `npm run db:seed` only against a disposable demo database. The seed recreates demo data. The [application README](helpdesklite/README.md#logins-de-demonstração) lists the non-production example accounts.
+Open `http://localhost:3000`. To exercise all three roles, provision a disposable Neon-compatible database named `helpdesklite_demo`. Apply the migrations there, set `DEMO_DATABASE_URL` to that database for the seed command, and run `npm run db:seed` outside production. The seed recreates demo data. The [application README](helpdesklite/README.md#logins-de-demonstração) lists the non-production example accounts.
 
 ## Quality and status
 
-Run `npm test`, `npm run lint`, `npx tsc --noEmit` and `npm run build` from `helpdesklite/`. The Vitest suite covers role permissions, ticket visibility, comment restrictions and status transitions. API integration coverage remains limited.
+Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` from `helpdesklite/`. The Vitest suite covers role permissions, ticket visibility, comment restrictions and status transitions. API integration coverage remains limited.
 
 The ticketing MVP is implemented. AI Service integration, admin user management, ticket priority editing and attachments remain follow-up work. See the [application README](helpdesklite/README.md), [setup notes](helpdesklite/docs/SETUP.md), [database model](helpdesklite/docs/DATABASE_MODEL.md) and [roadmap](helpdesklite/docs/ROADMAP.md).

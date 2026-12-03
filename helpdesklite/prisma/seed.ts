@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import bcrypt from "bcryptjs";
 import {
@@ -8,11 +9,9 @@ import {
   UserStatus,
 } from "../src/generated/prisma/client.ts";
 
-const databaseUrl = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
+import { requireDemoDatabaseUrl } from "./demo-seed-safety";
 
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL não foi definida.");
-}
+const databaseUrl = requireDemoDatabaseUrl(process.env);
 
 const adapter = new PrismaNeon({ connectionString: databaseUrl });
 const prisma = new PrismaClient({ adapter });
@@ -251,12 +250,12 @@ async function main() {
 
   console.log("Seed concluída com sucesso.");
   console.table([
-    { perfil: "admin", email: admin.email, senha: demoPassword },
-    { perfil: "técnico", email: techAna.email, senha: demoPassword },
-    { perfil: "técnico", email: techBruno.email, senha: demoPassword },
-    { perfil: "solicitante", email: requesterCarla.email, senha: demoPassword },
-    { perfil: "solicitante", email: requesterDiego.email, senha: demoPassword },
-    { perfil: "solicitante", email: requesterEva.email, senha: demoPassword },
+    { perfil: "admin", email: admin.email },
+    { perfil: "técnico", email: techAna.email },
+    { perfil: "técnico", email: techBruno.email },
+    { perfil: "solicitante", email: requesterCarla.email },
+    { perfil: "solicitante", email: requesterDiego.email },
+    { perfil: "solicitante", email: requesterEva.email },
   ]);
   console.table([
     { chamado: ticketPrinter.id, status: ticketPrinter.status },
@@ -267,9 +266,9 @@ async function main() {
 }
 
 main()
-  .catch((error) => {
-    console.error("Erro ao executar seed:", error);
-    process.exit(1);
+  .catch(() => {
+    console.error("Erro ao executar a seed no banco de demonstração.");
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

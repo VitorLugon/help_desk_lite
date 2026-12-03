@@ -131,6 +131,8 @@ AUTH_SECRET="troque-por-uma-chave-grande-e-aleatoria"
 
 ## Logins de Demonstração
 
+Configure `DEMO_DATABASE_URL` apenas para a execução da seed. Use um banco descartável compatível com Neon, chamado `helpdesklite_demo`, já com as migrations aplicadas. A seed usa somente esse destino e é bloqueada em produção.
+
 Estas contas e a senha abaixo são exemplos públicos para desenvolvimento. Use a seed apenas em um banco descartável de demonstração.
 
 Todos os usuários da seed usam a senha:
@@ -157,6 +159,7 @@ npm run start
 npm run lint
 npm run test
 npm run test:watch
+npm run typecheck
 ```
 
 - `dev`: inicia o servidor de desenvolvimento.
