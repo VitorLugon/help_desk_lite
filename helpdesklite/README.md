@@ -131,6 +131,10 @@ AUTH_SECRET="troque-por-uma-chave-grande-e-aleatoria"
 
 ## Logins de Demonstração
 
+Configure `DEMO_DATABASE_URL` apenas para a execução da seed. Use um banco descartável compatível com Neon, chamado `helpdesklite_demo`, já com as migrations aplicadas. A seed usa somente esse destino e é bloqueada em produção.
+
+Estas contas e a senha abaixo são exemplos públicos para desenvolvimento. Use a seed apenas em um banco descartável de demonstração.
+
 Todos os usuários da seed usam a senha:
 
 ```txt
@@ -155,6 +159,7 @@ npm run start
 npm run lint
 npm run test
 npm run test:watch
+npm run typecheck
 ```
 
 - `dev`: inicia o servidor de desenvolvimento.
@@ -174,23 +179,14 @@ O projeto usa Vitest. As regras críticas de autorização de chamados possuem t
 - alteração de status por técnico responsável ou admin;
 - transições de status permitidas.
 
-## Prints
-
-Espaço reservado para imagens do projeto:
-
-- Tela de login
-- Dashboard
-- Listagem de chamados
-- Detalhe do chamado
-- Abertura de chamado
 
 ## Deploy
 
-O projeto está preparado para deploy na Vercel usando um PostgreSQL externo, como Neon, Supabase, Railway, Render ou outro provedor compatível.
+A configuração atual usa o adaptador Prisma para Neon. A aplicação pode ser hospedada na Vercel com um PostgreSQL compatível com esse adaptador.
 
 Link do deploy:
 
-[Acessar o HelpDesk Lite](https://helpdesklite.vercel.app/)
+Endereço de demonstração registrado anteriormente: `https://helpdesklite.vercel.app/`. A disponibilidade atual não foi confirmada.
 
 ### Variáveis na Vercel
 
@@ -216,7 +212,7 @@ Na Vercel, mantenha os comandos padrão:
 
 O script `postinstall` executa `prisma generate` automaticamente após a instalação das dependências.
 
-### Migrations e Seed em Produção
+### Migrations em Produção
 
 Após configurar `DATABASE_URL` e, se disponível, `DATABASE_URL_UNPOOLED` apontando para o banco externo, rode as migrations:
 
@@ -224,15 +220,7 @@ Após configurar `DATABASE_URL` e, se disponível, `DATABASE_URL_UNPOOLED` apont
 npm run db:migrate:deploy
 ```
 
-Se quiser popular o ambiente com usuários e chamados de demonstração:
-
-```bash
-npm run db:seed
-```
-
-A seed é opcional. O projeto não depende de dados locais, mas precisa de usuários no banco para que seja possível fazer login.
-
-Importante: a seed atual recria os dados de demonstração. Use apenas em ambiente vazio ou demo.
+A seed apaga dados existentes de chamados, comentários, histórico e usuários antes de recriar os exemplos. Execute-a apenas em um banco descartável de demonstração.
 
 ### Checklist de Produção
 
@@ -245,7 +233,6 @@ Importante: a seed atual recria os dados de demonstração. Use apenas em ambien
 - Rodar `npm run test`.
 - Rodar `npm run build`.
 - Executar `npm run db:migrate:deploy` contra o banco de produção.
-- Executar `npm run db:seed` somente se quiser logins de demonstração.
 - Fazer deploy na Vercel.
 - Testar login, dashboard, listagem, detalhe, comentários e mudança de status.
 
@@ -261,6 +248,8 @@ Importante: a seed atual recria os dados de demonstração. Use apenas em ambien
 - Construir dashboard com dados filtrados por escopo de usuário.
 
 ## Melhorias Futuras
+
+- Integração com o AI Service para classificação de chamados.
 
 - CRUD completo de usuários para admin.
 - Edição de prioridade por técnico/admin.
